@@ -5,7 +5,8 @@ import { Column as ColumnType } from '@/lib/types';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { PostCard } from './PostCard';
-import { Instagram, Linkedin, Youtube, Rss, Megaphone, Edit2, Check, X } from 'lucide-react';
+import { Rss, Edit2, Check, X } from 'lucide-react';
+import { sourceIcons, sourceColors } from '@/lib/source-styles';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -13,23 +14,7 @@ interface ColumnProps {
   column: ColumnType;
 }
 
-const sourceIcons: Record<string, React.ReactNode> = {
-  instagram: <Instagram className="w-4 h-4" />,
-  linkedin: <Linkedin className="w-4 h-4" />,
-  youtube: <Youtube className="w-4 h-4" />,
-  tiktok: <span className="text-xs font-bold">TT</span>,
-  rss: <Rss className="w-4 h-4" />,
-  'meta-ads': <Megaphone className="w-4 h-4" />,
-};
 
-const sourceColors: Record<string, string> = {
-  instagram: 'bg-gradient-to-r from-purple-500 to-pink-500',
-  linkedin: 'bg-blue-600',
-  youtube: 'bg-red-600',
-  tiktok: 'bg-black',
-  rss: 'bg-orange-500',
-  'meta-ads': 'bg-blue-800',
-};
 
 export function Column({ column }: ColumnProps) {
   const [isEditing, setIsEditing] = useState(false);
