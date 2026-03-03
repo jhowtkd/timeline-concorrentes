@@ -3,41 +3,15 @@
 import { Column as ColumnType } from '@/lib/types';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { PostCardV2 } from './PostCardV2';
-import { Instagram, Linkedin, Youtube, Rss, Megaphone, MoreHorizontal } from 'lucide-react';
+import { MoreHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { sourceIcons, sourceColorsV2, sourceNames } from '@/lib/source-styles';
 
 interface ColumnV2Props {
   column: ColumnType;
   isLoading?: boolean;
 }
-
-const sourceIcons: Record<string, React.ReactNode> = {
-  instagram: <Instagram className="w-4 h-4" />,
-  linkedin: <Linkedin className="w-4 h-4" />,
-  youtube: <Youtube className="w-4 h-4" />,
-  tiktok: <span className="text-xs font-bold">TT</span>,
-  rss: <Rss className="w-4 h-4" />,
-  'meta-ads': <Megaphone className="w-4 h-4" />,
-};
-
-const sourceColors: Record<string, string> = {
-  instagram: 'from-pink-500 to-purple-600',
-  linkedin: 'from-blue-600 to-blue-700',
-  youtube: 'from-red-600 to-red-700',
-  tiktok: 'from-gray-800 to-black',
-  rss: 'from-orange-500 to-amber-600',
-  'meta-ads': 'from-blue-800 to-indigo-900',
-};
-
-const sourceNames: Record<string, string> = {
-  instagram: 'Instagram',
-  linkedin: 'LinkedIn',
-  youtube: 'YouTube',
-  tiktok: 'TikTok',
-  rss: 'Blog/RSS',
-  'meta-ads': 'Meta Ads',
-};
 
 export function ColumnV2({ column, isLoading }: ColumnV2Props) {
   return (
@@ -46,7 +20,7 @@ export function ColumnV2({ column, isLoading }: ColumnV2Props) {
       <div className="p-4 border-b border-slate-800/50">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${sourceColors[column.sourceType]} flex items-center justify-center text-white shadow-lg`}>
+            <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${sourceColorsV2[column.sourceType]} flex items-center justify-center text-white shadow-lg`}>
               {sourceIcons[column.sourceType]}
             </div>
             <div>
