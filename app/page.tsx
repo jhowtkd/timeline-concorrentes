@@ -12,13 +12,9 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { 
-  Activity, 
-  Plus, 
-  TrendingUp, 
-  Target, 
+  Target,
   Zap,
-  ChevronRight,
-  BarChart3
+  ChevronRight
 } from 'lucide-react';
 
 export default function Dashboard() {
@@ -66,7 +62,7 @@ export default function Dashboard() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name }),
       });
-      
+
       if (res.ok) {
         const newBoard = await res.json();
         setBoards([newBoard, ...boards]);
@@ -80,7 +76,7 @@ export default function Dashboard() {
 
   const handleDeleteBoard = async (boardId: string) => {
     if (!confirm('Tem certeza que deseja excluir este concorrente?')) return;
-    
+
     try {
       const res = await fetch(`/api/boards?id=${boardId}`, { method: 'DELETE' });
       if (res.ok) {
@@ -113,10 +109,10 @@ export default function Dashboard() {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-200">
         <HeaderV2 onCreateBoard={handleCreateBoard} />
-        
+
         <main className="max-w-7xl mx-auto px-6 py-8">
           {/* Analytics */}
-          <AnalyticsBar 
+          <AnalyticsBar
             totalBoards={stats.totalBoards}
             totalPosts={stats.totalPosts}
             postsToday={stats.postsToday}
@@ -149,7 +145,7 @@ export default function Dashboard() {
                 Nenhum concorrente adicionado
               </h3>
               <p className="text-slate-500 max-w-md mx-auto mb-8">
-                Adicione seus concorrentes para começar a monitorar suas atividades 
+                Adicione seus concorrentes para começar a monitorar suas atividades
                 nas redes sociais em tempo real.
               </p>
               <CreateBoardDialog onCreate={handleCreateBoard} />
@@ -159,7 +155,7 @@ export default function Dashboard() {
               {boards.map((board) => {
                 const totalPosts = board.columns?.reduce((acc, col) => acc + (col.posts?.length || 0), 0) || 0;
                 const lastUpdate = board.columns?.[0]?.posts?.[0]?.importedAt;
-                
+
                 return (
                   <Card
                     key={board.id}
@@ -183,11 +179,11 @@ export default function Dashboard() {
                         </div>
                         <ChevronRight className="w-5 h-5 text-slate-600 group-hover:text-slate-400 group-hover:translate-x-1 transition-all" />
                       </div>
-                      
+
                       <div className="flex items-center gap-4 text-xs text-slate-500">
                         <div className="flex -space-x-2">
                           {board.columns?.slice(0, 4).map((col, idx) => (
-                            <div 
+                            <div
                               key={idx}
                               className="w-6 h-6 rounded-full bg-slate-800 border border-slate-900 flex items-center justify-center text-[10px]"
                             >
@@ -196,7 +192,7 @@ export default function Dashboard() {
                           ))}
                         </div>
                         <span>
-                          {lastUpdate 
+                          {lastUpdate
                             ? `Atualizado ${new Date(lastUpdate).toLocaleDateString('pt-BR')}`
                             : 'Aguardando dados'
                           }
@@ -217,7 +213,7 @@ export default function Dashboard() {
   return (
     <div className="h-screen flex flex-col bg-slate-950 text-slate-200">
       <HeaderV2 onCreateBoard={handleCreateBoard} />
-      
+
       <BoardHeader
         board={selectedBoard}
         onBack={() => setSelectedBoard(null)}
@@ -232,7 +228,7 @@ export default function Dashboard() {
             {selectedBoard.columns?.map((column) => (
               <ColumnV2 key={column.id} column={column} isLoading={isLoading} />
             ))}
-            
+
             {(!selectedBoard.columns || selectedBoard.columns.length === 0) && (
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center">

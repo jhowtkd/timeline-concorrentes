@@ -6,6 +6,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { truncateContent } from '@/lib/utils';
 
 interface PostCardV2Props {
   post: Post;
@@ -20,11 +21,6 @@ export function PostCardV2({ post, variant = 'compact' }: PostCardV2Props) {
   // Calcular taxa de engajamento (likes + comments / 1000 seguidores estimados)
   const engagement = post.likes + post.comments;
   const engagementRate = ((engagement / 10000) * 100).toFixed(1); // Assumindo 10k base
-
-  const truncateContent = (text: string, maxLength: number = 120) => {
-    if (text.length <= maxLength) return text;
-    return text.slice(0, maxLength) + '...';
-  };
 
   return (
     <TooltipProvider>

@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Heart, MessageCircle, Share2, ExternalLink } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { truncateContent } from '@/lib/utils';
 
 interface PostCardProps {
   post: Post;
@@ -18,11 +19,6 @@ export function PostCard({ post }: PostCardProps) {
         locale: ptBR 
       })
     : 'Data desconhecida';
-
-  const truncateContent = (text: string, maxLength: number = 150) => {
-    if (text.length <= maxLength) return text;
-    return text.slice(0, maxLength) + '...';
-  };
 
   return (
     <Card className="group hover:shadow-md transition-shadow duration-200">
