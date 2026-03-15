@@ -66,15 +66,12 @@ export async function POST(request: NextRequest) {
       );
     }
     
-    // Check for duplicate batch (idempotency)
-    const batchId = request.headers.get('x-batch-id') || payload.batchId;
-    
     // Ingest data
     const result = ingestClawdBotData(payload);
     
     return NextResponse.json({
       success: true,
-      batchId,
+      batchId: payload.batchId,
       processed: {
         platform: payload.source.platform,
         handle: payload.source.handle,
