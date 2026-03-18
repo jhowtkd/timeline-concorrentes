@@ -1,6 +1,6 @@
 'use client';
 
-import { TrendingUp, Users, FileText, Activity, Eye } from 'lucide-react';
+import { TrendingUp, Users, FileText, Activity } from 'lucide-react';
 
 interface AnalyticsBarProps {
   totalBoards: number;

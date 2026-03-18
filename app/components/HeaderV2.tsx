@@ -1,6 +1,6 @@
 'use client';
 
-import { Eye, Search, Bell, Settings, Plus } from 'lucide-react';
+import { Eye, Search, Bell, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { CreateBoardDialog } from './CreateBoardDialog';
