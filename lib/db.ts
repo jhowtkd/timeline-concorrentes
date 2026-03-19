@@ -65,7 +65,7 @@ db.exec(`
 // Migration: Add handle column if not exists
 try {
   db.exec(`ALTER TABLE columns ADD COLUMN handle TEXT`);
-} catch (e) {
+} catch {
   // Column already exists
 }
 
