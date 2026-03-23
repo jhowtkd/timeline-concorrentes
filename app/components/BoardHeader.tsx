@@ -3,7 +3,7 @@
 import { Board } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { ChevronLeft, RefreshCw, Trash2, ExternalLink } from 'lucide-react';
+import { ChevronLeft, RefreshCw, Trash2 } from 'lucide-react';
 
 interface BoardHeaderProps {
   board: Board;

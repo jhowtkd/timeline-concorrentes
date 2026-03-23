@@ -4,11 +4,10 @@
  * Uso: npx tsx scripts/scrape-from-db.ts [options]
  */
 
-import { scrapeInstagramProfile, createApifyClient, getRunStatus, getDatasetItems, estimateCost } from '../lib/apify';
+import { scrapeInstagramProfile, estimateCost } from '../lib/apify';
 import { transformApifyToClawdBot, validateClawdBotPayload } from '../lib/transformers';
 
 const INGEST_API_URL = process.env.INGEST_API_URL || 'http://localhost:3000/api/ingest';
-const CLAUDBOT_API_KEY = process.env.CLAUBOT_API_KEY || '';
 
 interface Column {
   id: string;
@@ -86,48 +85,18 @@ async function scrapeProfile(handle: string, columnId: string, boardId: string, 
   console.log('─'.repeat(50));
   
   try {
-    const client = createApifyClient();
-    const actorId = process.env.APIFY_ACTOR_ID || 'apify/instagram-scraper';
-    
-    const run = await scrapeInstagramProfile(client, actorId, handle, {
+    const run = await scrapeInstagramProfile(handle, {
       resultsLimit: limit,
     });
     
-    console.log(`⏳ Aguardando conclusão (Run ID: ${run.id})...`);
+    console.log(`📊 ${run.length} posts extraídos`);
     
-    let status = await getRunStatus(client, run.id);
-    const maxAttempts = 60;
-    let attempts = 0;
-    
-    while (status !== 'SUCCEEDED' && status !== 'FAILED' && attempts < maxAttempts) {
-      await new Promise(resolve => setTimeout(resolve, 5000));
-      status = await getRunStatus(client, run.id);
-      attempts++;
-      process.stdout.write('.');
-    }
-    console.log('');
-    
-    if (status === 'FAILED') {
-      throw new Error('Apify run falhou');
-    }
-    
-    if (attempts >= maxAttempts) {
-      throw new Error('Timeout aguardando run');
-    }
-    
-    const items = await getDatasetItems(client, run.defaultDatasetId);
-    console.log(`📊 ${items.length} posts extraídos`);
-    
-    if (items.length === 0) {
+    if (run.length === 0) {
       console.log('⚠️  Nenhum post encontrado. Verifique se o perfil é público.');
       return;
     }
     
-    const payload = transformApifyToClawdBot(items, {
-      platform: 'instagram',
-      handle,
-      url: `https://instagram.com/${handle}`,
-    });
+    const payload = transformApifyToClawdBot(run, handle);
     
     // Add column and board IDs to posts
     payload.posts = payload.posts.map((post: any) => ({
@@ -143,8 +112,8 @@ async function scrapeProfile(handle: string, columnId: string, boardId: string, 
     
     await sendToIngest(payload, handle);
     
-    const cost = estimateCost(items.length);
-    console.log(`💰 Custo estimado: $${cost.toFixed(4)}`);
+    const cost = estimateCost(run.length);
+    console.log(`💰 Custo estimado: $${cost.usd.toFixed(4)}`);
     
   } catch (error) {
     console.error(`\n❌ Erro no scrape de @${handle}:`, error);

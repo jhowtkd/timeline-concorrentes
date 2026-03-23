@@ -12,13 +12,9 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { 
-  Activity, 
-  Plus, 
-  TrendingUp, 
   Target, 
   Zap,
-  ChevronRight,
-  BarChart3
+  ChevronRight
 } from 'lucide-react';
 
 export default function Dashboard() {
