@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ingestClawdBotData } from '@/lib/db';
 import { ClawdBotPayload } from '@/lib/types';
+import { authenticateRequest } from '@/lib/auth';
 
 // Rate limiting (simple in-memory store)
 const rateLimit = new Map<string, number>();
@@ -21,34 +22,13 @@ function checkRateLimit(apiKey: string): boolean {
 export async function POST(request: NextRequest) {
   try {
     // Check API key
-    const authHeader = request.headers.get('authorization');
-    const expectedKey = process.env.CLAUDBOT_API_KEY;
-    
-    if (!expectedKey) {
-      return NextResponse.json(
-        { error: 'Server not configured: CLAUDBOT_API_KEY not set' },
-        { status: 500 }
-      );
-    }
-    
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return NextResponse.json(
-        { error: 'Missing or invalid Authorization header' },
-        { status: 401 }
-      );
-    }
-    
-    const apiKey = authHeader.slice(7);
-    
-    if (apiKey !== expectedKey) {
-      return NextResponse.json(
-        { error: 'Invalid API key' },
-        { status: 401 }
-      );
+    const auth = authenticateRequest(request);
+    if (!auth.success) {
+      return auth.response;
     }
     
     // Rate limiting
-    if (!checkRateLimit(apiKey)) {
+    if (!checkRateLimit(auth.apiKey)) {
       return NextResponse.json(
         { error: 'Rate limit exceeded. Max 1 request per minute.' },
         { status: 429 }
