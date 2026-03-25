@@ -202,6 +202,16 @@ export function getColumnById(columnId: string): Column | null {
   };
 }
 
+// Helper to parse post from database row
+function parsePost(row: any): Post {
+  return {
+    ...row,
+    mediaUrls: JSON.parse(row.media_urls || '[]'),
+    hashtags: JSON.parse(row.hashtags || '[]'),
+    mentions: JSON.parse(row.mentions || '[]'),
+  };
+}
+
 // Post operations
 export function createPost(post: Omit<Post, 'importedAt'>): Post {
   const stmt = db.prepare(`
@@ -239,13 +249,7 @@ export function createPost(post: Omit<Post, 'importedAt'>): Post {
 export function getPostById(id: string): Post | null {
   const post = db.prepare('SELECT * FROM posts WHERE id = ?').get(id) as any;
   if (!post) return null;
-  
-  return {
-    ...post,
-    mediaUrls: JSON.parse(post.media_urls || '[]'),
-    hashtags: JSON.parse(post.hashtags || '[]'),
-    mentions: JSON.parse(post.mentions || '[]'),
-  };
+  return parsePost(post);
 }
 
 export function getPostsByColumn(columnId: string, limit: number = 50): Post[] {
@@ -256,12 +260,7 @@ export function getPostsByColumn(columnId: string, limit: number = 50): Post[] {
     LIMIT ?
   `).all(columnId, limit) as any[];
   
-  return posts.map(post => ({
-    ...post,
-    mediaUrls: JSON.parse(post.media_urls || '[]'),
-    hashtags: JSON.parse(post.hashtags || '[]'),
-    mentions: JSON.parse(post.mentions || '[]'),
-  }));
+  return posts.map(parsePost);
 }
 
 export function getPostsByBoard(boardId: string, limit: number = 100): Post[] {
@@ -272,12 +271,7 @@ export function getPostsByBoard(boardId: string, limit: number = 100): Post[] {
     LIMIT ?
   `).all(boardId, limit) as any[];
   
-  return posts.map(post => ({
-    ...post,
-    mediaUrls: JSON.parse(post.media_urls || '[]'),
-    hashtags: JSON.parse(post.hashtags || '[]'),
-    mentions: JSON.parse(post.mentions || '[]'),
-  }));
+  return posts.map(parsePost);
 }
 
 // ClawdBot ingestion
