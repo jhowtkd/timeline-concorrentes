@@ -36,11 +36,22 @@ function mapMediaType(apifyType?: string): 'carousel' | 'video' | 'image' {
 }
 
 /**
+ * Extrai padrões de um texto usando regex
+ * @param text - Texto para extrair
+ * @param pattern - Regex pattern (com grupo de captura)
+ * @param skipFirstChar - Se deve remover o primeiro caractere do match
+ */
+function extractPatterns(text: string, pattern: RegExp, skipFirstChar = true): string[] {
+  const matches = text.match(pattern);
+  if (!matches) return [];
+  return skipFirstChar ? matches.map(m => m.substring(1)) : matches;
+}
+
+/**
  * Extrai menções (@usuario) de um texto
  */
 function extractMentions(text: string): string[] {
-  const mentions = text.match(/@([a-zA-Z0-9_.]+)/g);
-  return mentions ? mentions.map(m => m.substring(1)) : [];
+  return extractPatterns(text, /@([a-zA-Z0-9_.]+)/g);
 }
 
 /**
@@ -50,9 +61,7 @@ function extractHashtags(text: string, providedHashtags?: string[]): string[] {
   if (providedHashtags && providedHashtags.length > 0) {
     return providedHashtags;
   }
-  
-  const hashtags = text.match(/#([a-zA-Z0-9_\u00C0-\u00FF]+)/g);
-  return hashtags ? hashtags.map(h => h.substring(1)) : [];
+  return extractPatterns(text, /#([a-zA-Z0-9_\u00C0-\u00FF]+)/g);
 }
 
 /**
