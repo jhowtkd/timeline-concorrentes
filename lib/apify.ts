@@ -1,6 +1,6 @@
 /**
  * Apify Instagram Scraper Client
- * 
+ *
  * Este módulo fornece integração com o Apify para extrair dados do Instagram
  * usando o actor "apify/instagram-scraper".
  */
@@ -70,7 +70,7 @@ export function createApifyClient(): ApifyClient {
       'Configure a variável de ambiente APIFY_TOKEN no arquivo .env.local'
     );
   }
-  
+
   return new ApifyClient({
     token: APIFY_TOKEN,
   });
@@ -78,7 +78,7 @@ export function createApifyClient(): ApifyClient {
 
 /**
  * Inicia um scrape de perfil do Instagram
- * 
+ *
  * @param username - Nome de usuário do Instagram (sem @)
  * @param options - Opções de configuração do scrape
  * @returns Promise com os dados dos posts
@@ -92,7 +92,7 @@ export async function scrapeInstagramProfile(
   } = {}
 ): Promise<ApifyInstagramPost[]> {
   const client = createApifyClient();
-  
+
   const {
     resultsLimit = 50,
     resultsType = 'posts',
@@ -137,7 +137,7 @@ export async function scrapeInstagramProfile(
 
     // Recupera os dados do dataset
     const { items } = await client.dataset(run.defaultDatasetId).listItems();
-    
+
     console.log(`[Apify] ${items.length} posts extraídos com sucesso`);
 
     return items as ApifyInstagramPost[];
@@ -148,41 +148,11 @@ export async function scrapeInstagramProfile(
 }
 
 /**
- * Verifica o status de um run específico
- */
-export async function getRunStatus(runId: string) {
-  const client = createApifyClient();
-  
-  try {
-    const run = await client.run(runId).get();
-    return run;
-  } catch (error) {
-    console.error(`[Apify] Erro ao verificar status do run ${runId}:`, error);
-    throw error;
-  }
-}
-
-/**
- * Recupera os dados de um dataset específico
- */
-export async function getDatasetItems(datasetId: string): Promise<ApifyInstagramPost[]> {
-  const client = createApifyClient();
-  
-  try {
-    const { items } = await client.dataset(datasetId).listItems();
-    return items as ApifyInstagramPost[];
-  } catch (error) {
-    console.error(`[Apify] Erro ao recuperar dados do dataset ${datasetId}:`, error);
-    throw error;
-  }
-}
-
-/**
  * Lista os últimos runs do actor
  */
 export async function listRecentRuns(limit = 10) {
   const client = createApifyClient();
-  
+
   try {
     const runs = await client.actor(APIFY_ACTOR_ID).runs().list({
       limit,
@@ -206,7 +176,7 @@ export function estimateCost(postsCount: number): {
   // Preço aproximado: $0.30 por 1000 posts (varia conforme configuração)
   const computeUnits = Math.ceil(postsCount / 1000);
   const usd = computeUnits * 0.30;
-  
+
   return {
     usd: Math.round(usd * 100) / 100,
     computeUnits,

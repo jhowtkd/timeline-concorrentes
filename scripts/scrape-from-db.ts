@@ -23,11 +23,13 @@ interface Board {
   columns: Column[];
 }
 
+const CLAUDBOT_API_KEY = process.env.CLAUDBOT_API_KEY;
+
 async function getBoardsWithHandles(): Promise<Array<{ board: Board; column: Column }>> {
   try {
     const response = await fetch(`${INGEST_API_URL.replace('/ingest', '/boards')}`, {
       headers: {
-        'Authorization': `Bearer ${CLAUBOT_API_KEY}`,
+        'Authorization': `Bearer ${CLAUDBOT_API_KEY}`,
       },
     });
     
