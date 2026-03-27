@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { authenticateRequest } from '@/lib/auth';
 
 // This endpoint is for manual testing only
 // It queues a request for ClawdBot to scrape a specific target
@@ -14,30 +15,9 @@ const scrapeQueue: Array<{ target: string; depth: number; requestedAt: string }>
 export async function POST(request: NextRequest) {
   try {
     // Check API key
-    const authHeader = request.headers.get('authorization');
-    const expectedKey = process.env.CLAUDBOT_API_KEY;
-    
-    if (!expectedKey) {
-      return NextResponse.json(
-        { error: 'Server not configured: CLAUDBOT_API_KEY not set' },
-        { status: 500 }
-      );
-    }
-    
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return NextResponse.json(
-        { error: 'Missing or invalid Authorization header' },
-        { status: 401 }
-      );
-    }
-    
-    const apiKey = authHeader.slice(7);
-    
-    if (apiKey !== expectedKey) {
-      return NextResponse.json(
-        { error: 'Invalid API key' },
-        { status: 401 }
-      );
+    const auth = authenticateRequest(request);
+    if (!auth.success) {
+      return auth.response;
     }
     
     // Parse request
